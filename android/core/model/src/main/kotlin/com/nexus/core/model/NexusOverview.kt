@@ -11,6 +11,10 @@ data class NexusOverview(
     val preferredTransport: TransportType,
     val supportedTransports: List<TransportType>,
     val subsystems: List<NexusSubsystemStatus>,
-    val themePreference: ThemePreference
+    val themePreference: ThemePreference,
+    val userName: String = UserProfilePreferences.DEFAULT_USER_NAME,
+    val appLaunchCount: Int = 0,
+    val pairedDevicesCount: Int = 0,
+    val showArchitectureTips: Boolean = true
 )
 
