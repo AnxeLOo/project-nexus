@@ -53,3 +53,14 @@ Utilizar a biblioteca oficial **Room Persistence Library** no módulo `core:data
 - **Gestão de migrações de schema:** Evoluções nas tabelas do Room exigem definição explícita de `Migration` (ou AutoMigration) e testes instrumentados de migração no módulo `core:database`.
 - **Desacoplamento do domínio:** Entidades anotadas com `@Entity` pertencem exclusivamente à camada `Data` (`core:database`) e devem ser convertidas para modelos puros antes de chegar à camada `Domain`.
 
+---
+
+## 4. Adendo — Complementaridade com SharedPreferences e Preferences DataStore (Capstone Fase 4)
+
+Durante a implementação inicial da camada de persistência em `:core:database`, o armazenamento originalmente previsto para `AppSettings` foi especializado em dois mecanismos chave-valor mais adequados do que uma tabela relacional de linha única no SQLite:
+
+1. **SharedPreferences (`com.nexus.core.database.preferences`):** utilizado via *Kotlin property delegates* para metadados simples de perfil e interface (`userName`, `themePreference`, `showArchitectureTips`, `appLaunchCount`), expostos reativamente por `callbackFlow` em `Dispatchers.IO`.
+2. **Preferences DataStore (`com.nexus.core.database.datastore`):** utilizado para configurações operacionais reativas e assíncronas (`preferredTransport`, `autoReconnect`, `clipboardSyncEnabled`, `preferredStreamResolution`) com Coroutines, `Flow` e tratamento de `IOException`.
+3. **Room (`com.nexus.core.database.room`):** mantido como fonte única de verdade para coleções estruturadas consultáveis e manipuláveis via CRUD, iniciando pela entidade `PairedDeviceEntity` (`paired_devices`).
+
+

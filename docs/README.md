@@ -42,6 +42,8 @@ Toda a especificação original de produto, arquitetura, protocolo, modelagem de
   - Testes unitários, testes de integração, fluxos de UI e métricas de desempenho.
 - [**Build, CI/CD e Execução Local (`build-and-release.md`)**](./build-and-release.md)
   - Variantes de build (`debug`/`release`), pipeline de CI/CD e comandos de compilação.
+- [**Relatório Técnico — Persistência de Dados e SCRUM Fase 4 (`reports/fase4-persistencia-dados.md`)**](./reports/fase4-persistencia-dados.md)
+  - Implementação de SharedPreferences, Preferences DataStore e Room (CRUD), decisões arquiteturais, evidências visuais e planejamento SCRUM.
 
 ---
 
