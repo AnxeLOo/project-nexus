@@ -36,7 +36,11 @@ class DashboardViewModel @Inject constructor(
                 preferredTransport = overview.preferredTransport,
                 supportedTransports = overview.supportedTransports,
                 subsystems = overview.subsystems,
-                themePreference = overview.themePreference
+                themePreference = overview.themePreference,
+                userName = overview.userName,
+                appLaunchCount = overview.appLaunchCount,
+                pairedDevicesCount = overview.pairedDevicesCount,
+                showArchitectureTips = overview.showArchitectureTips
             )
         }
         .stateIn(

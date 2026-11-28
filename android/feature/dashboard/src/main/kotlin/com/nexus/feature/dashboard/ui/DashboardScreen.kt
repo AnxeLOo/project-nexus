@@ -65,7 +65,8 @@ fun DashboardScreen(
         item {
             NexusHeader(
                 appVersion = uiState.appVersion,
-                protocolVersion = uiState.protocolVersion
+                protocolVersion = uiState.protocolVersion,
+                userName = uiState.userName
             )
         }
 
@@ -74,6 +75,8 @@ fun DashboardScreen(
                 connectionState = uiState.connectionState,
                 preferredTransport = uiState.preferredTransport,
                 supportedTransports = uiState.supportedTransports,
+                pairedDevicesCount = uiState.pairedDevicesCount,
+                appLaunchCount = uiState.appLaunchCount,
                 onTransportSelected = onTransportSelected
             )
         }
@@ -115,19 +118,21 @@ fun DashboardScreen(
             NexusSubsystemTile(subsystem = subsystem)
         }
 
-        item {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "Clean Architecture • Presentation → Domain → Data → Platform",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(modifier = Modifier.height(8.dp))
+        if (uiState.showArchitectureTips) {
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Clean Architecture • SharedPreferences + DataStore + Room",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
             }
         }
     }

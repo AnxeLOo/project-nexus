@@ -55,6 +55,7 @@ import com.nexus.core.model.TransportType
 fun NexusHeader(
     appVersion: String,
     protocolVersion: Int,
+    userName: String = "Usuário Nexus",
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -63,6 +64,7 @@ fun NexusHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
+            modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -81,7 +83,7 @@ fun NexusHeader(
             }
             Column {
                 Text(
-                    text = "NEXUS EXTENSION",
+                    text = "NEXUS EXTENSION • OLÁ, ${userName.uppercase()}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -120,6 +122,8 @@ fun NexusEnvironmentStatusCard(
     connectionState: ConnectionState,
     preferredTransport: TransportType,
     supportedTransports: List<TransportType>,
+    pairedDevicesCount: Int = 0,
+    appLaunchCount: Int = 0,
     onTransportSelected: (TransportType) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -183,7 +187,7 @@ fun NexusEnvironmentStatusCard(
                         }
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Base Clean Architecture + MVVM configurada",
+                            text = "$pairedDevicesCount dispositivos no Room • $appLaunchCount aberturas registradas",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
