@@ -1,21 +1,14 @@
 package com.nexus.core.network.di
 
-import com.nexus.core.domain.repository.NexusOverviewRepository
-import com.nexus.core.network.repository.DefaultNexusOverviewRepository
-import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
 
+/**
+ * Módulo Hilt reservado para bindings de rede e transporte (mDNS, TLS e sockets TCP).
+ * O contrato [com.nexus.core.domain.repository.NexusOverviewRepository] passou a ser provido
+ * pela camada persistente em `:core:database`.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
-abstract class NetworkDataModule {
-
-    @Binds
-    @Singleton
-    abstract fun bindNexusOverviewRepository(
-        impl: DefaultNexusOverviewRepository
-    ): NexusOverviewRepository
-}
-
+abstract class NetworkDataModule
