@@ -34,21 +34,21 @@ android/
 │   ├── common/           # Qualificadores de CoroutineDispatcher, escopos (@ApplicationScope, etc.) e NexusResult
 │   ├── model/            # Modelos de domínio em Kotlin/JVM puro (ConnectionState, TransportType, NexusOverview)
 │   ├── domain/           # Contratos de repositório e casos de uso em Kotlin/JVM puro
-│   ├── database/         # Persistência local via Room (DAOs, Entities, Migrations)
+│   ├── database/         # Persistência local: Room (PairedDevice CRUD), Preferences DataStore e SharedPreferences (delegates)
 │   ├── network/          # Repositórios de sessão, adaptadores de conexão e módulos Hilt (NetworkDataModule)
 │   ├── protocol/         # Serialização, validação e versionamento de mensagens
 │   ├── security/         # Android Keystore, identidade e pareamento criptográfico
-│   └── testing/          # Fakes (FakeNexusOverviewRepository) e regras JUnit (MainDispatcherRule)
+│   └── testing/          # Fakes (FakeNexusOverviewRepository, FakePersistenceRepositories) e regras JUnit (MainDispatcherRule)
 ├── feature/              # Funcionalidades de produto (Compose UI + ViewModel + UiState)
-│   ├── dashboard/        # Tela inicial validando Material Design 3 (claro/escuro) e fluxo MVVM
+│   ├── dashboard/        # Tela inicial conectada à persistência real (tema, transporte, contador e dispositivos no Room)
 │   ├── pairing/          # Descoberta e pareamento de dispositivos
 │   ├── screenstream/     # Controle de espelhamento de tela
 │   ├── remotecontrol/    # Configuração e status de controle remoto
 │   ├── camera/           # Streaming de câmera e controles manuais
 │   ├── filetransfer/     # Envio, recebimento e histórico de arquivos
 │   ├── clipboard/        # Configuração de sincronização de área de transferência
-│   ├── devices/          # Gestão de dispositivos confiáveis
-│   └── settings/         # Preferências globais do aplicativo
+│   ├── devices/          # CRUD completo de dispositivos Mac pareados (Room + LazyColumn)
+│   └── settings/         # Preferências de perfil (SharedPreferences) e conectividade/streaming (Preferences DataStore)
 └── platform/             # Integrações de baixo nível com APIs do Android
     ├── camera2/          # Captura avançada Camera2 e encoder H.264
     ├── mediaprojection/  # Captura de tela via MediaProjection

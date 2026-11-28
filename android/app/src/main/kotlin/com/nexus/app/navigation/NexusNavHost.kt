@@ -37,6 +37,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nexus.feature.dashboard.ui.DashboardRoute
+import com.nexus.feature.devices.ui.DevicesRoute
+import com.nexus.feature.settings.ui.SettingsRoute
 
 enum class TopLevelDestination(
     val route: String,
@@ -119,11 +121,7 @@ fun NexusAppShell(modifier: Modifier = Modifier) {
                 DashboardRoute()
             }
             composable(TopLevelDestination.DEVICES.route) {
-                NexusPlaceholderSection(
-                    icon = Icons.Outlined.Devices,
-                    title = "Dispositivos Pareados",
-                    description = "Módulo :feature:devices preparado. A descoberta mDNS e o pareamento seguro serão implementados nas próximas tarefas da Fase 1."
-                )
+                DevicesRoute()
             }
             composable(TopLevelDestination.TRANSFERS.route) {
                 NexusPlaceholderSection(
@@ -133,11 +131,7 @@ fun NexusAppShell(modifier: Modifier = Modifier) {
                 )
             }
             composable(TopLevelDestination.SETTINGS.route) {
-                NexusPlaceholderSection(
-                    icon = Icons.Outlined.Tune,
-                    title = "Ajustes Globais",
-                    description = "Módulo :feature:settings preparado. As configurações persistentes de sessão e câmera serão conectadas ao Room."
-                )
+                SettingsRoute()
             }
         }
     }
